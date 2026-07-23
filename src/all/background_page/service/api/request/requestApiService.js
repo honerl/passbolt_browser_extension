@@ -124,7 +124,7 @@ class RequestApiService extends AbstractService {
   async update(requestId, data) {
     this.assertValidId(requestId);
     this.assertNonEmptyData(data);
-    const response = await this.apiClient.update(requestId, data);
+    const response = await this.apiClient.patch(requestId, data);
     return response.body;
   }
 

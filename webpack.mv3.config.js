@@ -16,7 +16,7 @@ const path = require('path');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const TerserPlugin = require("terser-webpack-plugin");
 const buildPassboltEnvPlugin = require('./webpack/passboltEnvPlugin');
-const { baseConfigPath } = require('./webpack/common-blocks');
+const { baseConfigPath, styleguideAlias } = require('./webpack/common-blocks');
 const buildCommonConfigs = require('./webpack.common.config.js');
 
 const isDevelopment = process.env.NODE_ENV === "development";
@@ -28,6 +28,7 @@ const sharedOptimization = {
 
 const sharedResolve = {
   extensions: [".js"],
+  alias: styleguideAlias,
   fallback: { crypto: false },
 };
 

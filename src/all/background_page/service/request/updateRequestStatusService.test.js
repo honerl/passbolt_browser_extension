@@ -24,8 +24,8 @@ beforeEach(() => {
 
 describe("UpdateRequestStatusService", () => {
   describe("::updateStatus", () => {
-    it("should update a request status and return the DTO", async () => {
-      expect.assertions(2);
+    it("should patch a request status and return the DTO", async () => {
+      expect.assertions(4);
       const requestId = uuidv4();
       const updatedRequest = { id: requestId, application: "Test App", status: "approved" };
       fetch.doMockOnceIf(/requests\/.*\.json/, () => mockApiResponse(updatedRequest));
@@ -35,6 +35,8 @@ describe("UpdateRequestStatusService", () => {
 
       expect(result).toStrictEqual(updatedRequest);
       expect(fetch).toHaveBeenCalledTimes(1);
+      expect(fetch.mock.calls[0][1].method).toStrictEqual("PATCH");
+      expect(fetch.mock.calls[0][1].body).toStrictEqual(JSON.stringify({ status: "approved" }));
     });
 
     it("should propagate 403 errors for invalid transitions", async () => {

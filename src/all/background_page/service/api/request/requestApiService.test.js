@@ -106,8 +106,8 @@ describe("RequestApiService", () => {
   });
 
   describe("::update", () => {
-    it("should update a request status and return the response body", async () => {
-      expect.assertions(2);
+    it("should patch a request status and return the response body", async () => {
+      expect.assertions(5);
       const requestId = uuidv4();
       const updateData = { status: "approved" };
       const updatedRequest = { id: requestId, application: "Test App", status: "approved" };
@@ -118,6 +118,9 @@ describe("RequestApiService", () => {
 
       expect(result).toStrictEqual(updatedRequest);
       expect(fetch).toHaveBeenCalledTimes(1);
+      expect(fetch.mock.calls[0][0]).toContain(`/requests/${requestId}.json`);
+      expect(fetch.mock.calls[0][1].method).toStrictEqual("PATCH");
+      expect(fetch.mock.calls[0][1].body).toStrictEqual(JSON.stringify(updateData));
     });
 
     it("should throw a TypeError if the id is not a valid uuid", async () => {

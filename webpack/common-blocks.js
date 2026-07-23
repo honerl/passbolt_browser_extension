@@ -14,6 +14,8 @@
 const webpack = require('webpack');
 const path = require('path');
 
+const localStyleguidePath = path.resolve(__dirname, '../../passbolt_styleguide');
+
 const browserPolyfillPlugin = new webpack.ProvidePlugin({
   // Inject browser polyfill as a global API, and adapt it depending on the environment (MV2/MV3/Windows app).
   browser: path.resolve(__dirname, '../src/all/common/polyfill/browserPolyfill.js'),
@@ -78,6 +80,10 @@ const reactAlias = {
   'react-dom': path.resolve('./node_modules/react-dom'),
 };
 
+const styleguideAlias = {
+  'passbolt-styleguide': localStyleguidePath,
+};
+
 // Absolute path consumed by `extends` in child webpack configs.
 const baseConfigPath = path.resolve(__dirname, './base.config.js');
 
@@ -87,5 +93,6 @@ module.exports = {
   svgRule,
   splitChunksConfig,
   reactAlias,
+  styleguideAlias,
   baseConfigPath,
 };
