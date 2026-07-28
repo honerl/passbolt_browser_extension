@@ -26,8 +26,8 @@ describe("CreateRequestService", () => {
   describe("::create", () => {
     it("should create a request and return the DTO", async () => {
       expect.assertions(2);
-      const requestData = { application: "Test App", reason: "Need for work", machine_id: "machine-001" };
-      const createdRequest = { id: uuidv4(), ...requestData, status: "pending" };
+      const requestData = { application: "Test App", reason: "Need for work" };
+      const createdRequest = { id: uuidv4(), ...requestData, machine_id: "WS-001", status: "pending" };
       fetch.doMockOnceIf(/requests\.json/, () => mockApiResponse(createdRequest));
 
       const service = new CreateRequestService(defaultApiClientOptions());
